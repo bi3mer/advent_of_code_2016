@@ -1,0 +1,6 @@
+# Puzzle inputs are personal
+input/*
+!input/.gitkeep
+
+# Guile compilation artifacts
+*.go

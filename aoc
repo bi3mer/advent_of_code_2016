@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+#
+# Written by Claude (Anthropic).
+#
+# Run or test Advent of Code 2016 days.
+#   ./aoc 3              run day 3 on input/day03.txt
+#   ./aoc 3 example.txt  run day 3 on another input file
+#   ./aoc all            run every day that has an input file
+#   ./aoc test 3         check day 3 against its example tests
+#   ./aoc test all       check every day's example tests
+set -euo pipefail
+cd "$(dirname "$0")"
+
+pad() { printf '%02d' "$((10#$1))"; }
+
+run() {
+  guile -L lib "src/day$(pad "$1").scm" "${@:2}"
+}
+
+usage() {
+  echo "usage: ./aoc <day> [input-file] | ./aoc all | ./aoc test <day|all>" >&2
+  exit 1
+}
+
+case "${1:-}" in
+  "") usage ;;
+  all)
+    for d in $(seq 1 25); do
+      if [[ -f "input/day$(pad "$d").txt" ]]; then run "$d"; fi
+    done ;;
+  test)
+    case "${2:-}" in
+      "") usage ;;
+      all)
+        failed=()
+        for d in $(seq 1 25); do
+          run "$d" --test || failed+=("$d")
+        done
+        if (( ${#failed[@]} )); then
+          echo "Failing days: ${failed[*]}" >&2
+          exit 1
+        fi ;;
+      *) run "$2" --test ;;
+    esac ;;
+  *) run "$@" ;;
+esac
