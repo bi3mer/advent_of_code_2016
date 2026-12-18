@@ -17,23 +17,32 @@
         (iota col)))
     (iota row)))
 
-(define (rotate-row s y n)
-  (let (
-    (old (map (lambda (c) (array-ref s y c) (iota 50))))
+(define (rotate-row screen row shift)
+  (let ((old-row (map
+                   (lambda (col) (array-ref screen row col))
+                   (iota 50))))
     (for-each
-      (lambda (c v) (array-set! s v y (modulo (+ c n) 50)))
+      (lambda (col pixel)
+        (array-set! screen pixel row (modulo (+ col shift) 50)))
       (iota 50)
-      old))))
+      old-row)))
 
-(define (rotate-col s x n)
-  )
+(define (rotate-col screen col shift)
+  (let ((old-col (map
+                   (lambda (row) (array-ref screen row col))
+                   (iota 6))))
+    (for-each
+      (lambda (row pixel)
+        (array-set! screen pixel (modulo (+ row shift) 6) col))
+      (iota 6)
+      old-col)))
 
 (define (count-on s)
   (fold (lambda (x acc) (if x (+ acc 1) acc))
     0
     (apply append (array->list s))))
 
-(define (part-1 input)
+(define (build-screen input)
   (let ((screen (make-array #f 6 50)))
     (for-each
       (lambda (line)
@@ -55,10 +64,20 @@
               (string->number (string-drop x 2))
               (string->number n)))))
       (string-split input #\newline))
-    (count-on screen)))
+    screen))
+
+(define (part-1 input)
+  (count-on (build-screen input)))
 
 (define (part-2 input)
-  'todo)
+  (for-each
+    (lambda (row)
+      (for-each
+        (lambda (pixel) (display (if pixel "#" " ")))
+        row)
+      (newline))
+    (array->list (build-screen input))))
+
 
 (run-day 8 part-1 part-2
   #:tests
