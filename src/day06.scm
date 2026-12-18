@@ -19,7 +19,6 @@
      (map (lambda (i) (most-common rows i))
           (iota (string-length (car rows)))))))
 
-
 (define (least-common rows column)
   (let* ((chars  (map (lambda (row) (string-ref row column)) rows))
          (counts (map (lambda (ch) (count (lambda (c) (eqv? c ch)) chars))

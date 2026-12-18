@@ -13,6 +13,14 @@
   'todo)
 
 (run-day 7 part-1 part-2
-  ;; Each test is (part input expected-answer).
   #:tests
-  '())
+  '((1 "abba[mnop]qrst" 1)
+    (1 "abcd[bddb]xyyx" 0)
+    (1 "aaaa[qwer]tyui" 0)
+    (1 "ioxxoj[asdfgh]zxcvbn" 1)
+    (1 "abba[mnop]qrst\nabcd[bddb]xyyx\naaaa[qwer]tyui\nioxxoj[asdfgh]zxcvbn" 2)
+    (1 "abcd[efgh]ijkl[mnop]qrxxr" 1)
+    (1 "abba[efgh]ijkl[mnnm]opqr" 0)
+    (1 "xyyx[aaaa]qrst" 1)
+    (1 "qwab[xyz]baqw" 0)
+    (1 "zab[ba]baz" 0)))
