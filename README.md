@@ -14,4 +14,11 @@ Guile 3.0 or later. Check your version with `guile --version`.
 
 ## AI Disclosure
 
-Anything not related to the problems wasn't written by me. You can find these files by searching for "Written by Claude (Anthropic)" which will appear at the top of the files. (You will also find this file which was, for better or for worse, written by me.) This amounts to three files: [aoc](aoc), [runner.scm](lib/aoc/runner.scm), and [.gitignore](.gitignore). However, I am learning Guile Scheme, and I am new to the paradigm. So I absolutely am using AI as a kind of guide/helper. So, early solutions will be AI guided, while later solutions, I hope, will be all me. We'll see.
+Anything not related to the problems was probably not written by me. You can find these files by searching for "Written by Claude (Anthropic)" which will appear at the top of the files. (You will also find this file which was, for better or for worse, written by me.) The specific files are:
+
+- [aoc](aoc)
+- [.gitignore](.gitignore)
+- [lib/aoc/runner.scm](lib/aoc/runner.scm)
+- [lib/aoc/md5.scm](lib/aoc/md5.scm)
+- [tests/test-utils.scm](tests/test-utils.scm)
+- [tests/test-md5.scm](tests/test-md5.scm)
