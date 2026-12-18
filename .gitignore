@@ -4,3 +4,6 @@ input/*
 
 # Guile compilation artifacts
 *.go
+
+# SRFI-64 test logs
+*.log
