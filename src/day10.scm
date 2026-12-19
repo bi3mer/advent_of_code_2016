@@ -6,8 +6,27 @@
              (srfi srfi-1)
              (ice-9 match))
 
+(define (parse input bots)
+  (map
+    (lambda (line)
+      (match (string-split line #\space)
+        (("value" x "goes" "to" "bot" y)
+         (let ((chip (string->number x))
+               (bot  (string->number y)))
+           (hash-set! bots bot (cons chip (hash-ref bots bot '())))))
+        (("bot" b "gives" "low" "to" low-kind low-id "and" "high" "to" high-kind high-id)
+         'todo)
+        (_ (error "unrecognized line:" line))))
+    (string-split input #\newline)))
+
 (define (part-1 input)
-  'todo)
+  (let ((bots (make-hash-table)))
+    (parse input bots)
+    (display (filter (lambda (entry)
+                       (or (memv 61 (cdr entry)) (memv 17 (cdr entry))))
+                     (hash-map->list cons bots)))
+    (newline)
+    'todo))
 
 (define (part-2 input)
   'todo)
