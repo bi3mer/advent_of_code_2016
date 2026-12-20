@@ -13,6 +13,5 @@
   'todo)
 
 (run-day 11 part-1 part-2
-  ;; Each test is (part input expected-answer).
   #:tests
-  '())
+  '((1 "The first floor contains a hydrogen-compatible microchip and a lithium-compatible microchip.\nThe second floor contains a hydrogen generator.\nThe third floor contains a lithium generator.\nThe fourth floor contains nothing relevant." 11)))
